@@ -1,0 +1,40 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'student' %}
+{% set active = 'room' %}
+{% block title %}My Room — HostelOS{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>My room</h1><div class="sub">Details about your allocated room.</div></div>
+</div>
+
+{% if not student.room %}
+  <div class="card card-pad">
+    <div class="empty"><div class="empty-title">No room allocated yet</div>The hostel office will assign you a room shortly.</div>
+  </div>
+{% else %}
+  {% set room = student.room %}
+  <div class="card card-pad" style="max-width: 460px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+      <div class="mono" style="font-size:1.8rem; font-weight:800;">{{ room.room_number }}</div>
+      <span class="badge badge-{{ room.status }}">{{ room.status }}</span>
+    </div>
+    <table>
+      <tr><td class="muted">Block</td><td style="text-align:right; font-weight:600;">{{ room.block }}</td></tr>
+      <tr><td class="muted">Floor</td><td style="text-align:right; font-weight:600;">{{ room.floor }}</td></tr>
+      <tr><td class="muted">Type</td><td style="text-align:right; font-weight:600; text-transform:capitalize;">{{ room.room_type }}</td></tr>
+      <tr><td class="muted">Occupancy</td><td style="text-align:right; font-weight:600;">{{ room.occupied_count }} / {{ room.capacity }}</td></tr>
+      <tr><td class="muted">Monthly rent</td><td style="text-align:right; font-weight:600;">₹{{ '{:,.0f}'.format(room.monthly_rent) }}</td></tr>
+    </table>
+    {% if room.amenities_list %}
+      <div style="margin-top:18px; padding-top:18px; border-top:1px solid var(--border);">
+        <div class="muted" style="margin-bottom:8px;">Amenities</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          {% for a in room.amenities_list %}
+            <span style="padding:5px 12px; border-radius:999px; background:var(--paper-2); font-size:0.8rem; font-weight:600;">{{ a }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

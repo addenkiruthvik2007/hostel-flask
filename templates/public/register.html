@@ -1,0 +1,88 @@
+{% extends "partials/layout_public.html" %}
+{% block title %}Register — HostelOS{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Create an account</h1>
+    <p class="sub">Register as a student to manage your room, complaints, and fees.</p>
+    <form method="post" id="register-form">
+      <div class="field">
+        <label>I am a</label>
+        <select name="role" id="role-select" onchange="toggleRoleFields()">
+          <option value="student">Student</option>
+          <option value="admin">Warden / Admin</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Full name</label>
+        <input type="text" name="full_name" required>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" minlength="6" required>
+      </div>
+      <div class="field">
+        <label>Phone</label>
+        <input type="tel" name="phone" required>
+      </div>
+
+      <div id="student-fields">
+        <div class="field">
+          <label>Roll number</label>
+          <input type="text" name="roll_number">
+        </div>
+        <div class="field">
+          <label>Course</label>
+          <input type="text" name="course" placeholder="e.g. B.Tech CSE">
+        </div>
+        <div class="field">
+          <label>Year of study</label>
+          <select name="year_of_study">
+            <option value="1">1st year</option>
+            <option value="2">2nd year</option>
+            <option value="3">3rd year</option>
+            <option value="4">4th year</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="admin-fields" style="display:none;">
+        <div class="field">
+          <label>Warden invite code</label>
+          <input type="text" name="admin_code" placeholder="Provided by hostel management">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+    <div class="auth-foot">Already have an account? <a href="{{ url_for('public.login') }}">Log in</a></div>
+  </div>
+</div>
+
+<script>
+function toggleRoleFields() {
+  const role = document.getElementById('role-select').value;
+  const studentFields = document.getElementById('student-fields');
+  const adminFields = document.getElementById('admin-fields');
+  const rollInput = studentFields.querySelector('[name="roll_number"]');
+  const courseInput = studentFields.querySelector('[name="course"]');
+
+  if (role === 'admin') {
+    studentFields.style.display = 'none';
+    adminFields.style.display = 'block';
+    rollInput.required = false;
+    courseInput.required = false;
+  } else {
+    studentFields.style.display = 'block';
+    adminFields.style.display = 'none';
+    rollInput.required = true;
+    courseInput.required = true;
+  }
+}
+toggleRoleFields();
+</script>
+{% endblock %}

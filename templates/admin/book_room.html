@@ -1,0 +1,36 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'student' %}
+{% set active = 'room' %}
+{% block title %}Book a Room — HostelOS{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Book a room</h1><div class="sub">Pick an available room. The hostel office will verify your details and confirm it.</div></div>
+</div>
+
+<div class="card">
+  {% if not rooms %}
+    <div class="empty"><div class="empty-title">No rooms available right now</div>Check back later or contact the hostel office.</div>
+  {% else %}
+    <table>
+      <thead><tr><th>Room</th><th>Block / Floor</th><th>Type</th><th>Occupancy</th><th>Rent</th><th></th></tr></thead>
+      <tbody>
+        {% for r in rooms %}
+          <tr>
+            <td class="mono" style="font-weight:600;">{{ r.room_number }}</td>
+            <td>{{ r.block }} · Floor {{ r.floor }}</td>
+            <td style="text-transform:capitalize;">{{ r.room_type }}</td>
+            <td>{{ r.occupied_count }} / {{ r.capacity }}</td>
+            <td>₹{{ '{:,.0f}'.format(r.monthly_rent) }}</td>
+            <td>
+              <form method="post" action="{{ url_for('student.book_room') }}" onsubmit="return confirm('Request room {{ r.room_number }}?');">
+                <input type="hidden" name="room_id" value="{{ r.id }}">
+                <button type="submit" class="btn btn-primary btn-sm">Request</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'admin' %}
+{% set active = 'students' %}
+{% block title %}Students — Warden Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Students</h1><div class="sub">{{ students|length }} registered students</div></div>
+  <form method="get" class="inline-form">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search name, roll no, course…" class="filter-select" style="width:240px;">
+    <button type="submit" class="btn btn-outline btn-sm">Search</button>
+  </form>
+</div>
+
+<div class="card">
+  {% if not students %}
+    <div class="empty"><div class="empty-title">No students found</div></div>
+  {% else %}
+    <table>
+      <thead>
+        <tr><th>Student</th><th>Roll no.</th><th>Course / Year</th><th>Room</th><th>Verification</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+          <tr>
+            <td><div style="font-weight:600;">{{ s.user.full_name }}</div><div class="muted">{{ s.user.email }}</div></td>
+            <td class="mono">{{ s.roll_number }}</td>
+            <td>{{ s.course }} · Y{{ s.year_of_study }}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin.assign_room', student_id=s.id) }}" class="inline-form">
+                <select name="room_id" class="filter-select" onchange="this.form.submit()">
+                  <option value="">Unassigned</option>
+                  {% for r in rooms %}
+                    <option value="{{ r.id }}" {{ 'selected' if s.room_id == r.id }} {{ 'disabled' if r.status == 'full' and s.room_id != r.id }}>
+                      {{ r.room_number }} — Block {{ r.block }} ({{ r.occupied_count }}/{{ r.capacity }})
+                    </option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+            <td><span class="badge badge-{{ s.verification_status }}">{{ s.verification_status }}</span></td>
+            <td><span class="badge badge-{{ 'active' if s.status == 'active' else 'vacated' }}">{{ s.status }}</span></td>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endblock %}

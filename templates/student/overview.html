@@ -1,0 +1,64 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'student' %}
+{% set active = 'overview' %}
+{% block title %}Dashboard — HostelOS{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Hi, {{ current_user.full_name.split(' ')[0] }}</h1>
+    <div class="sub">Here's what's happening with your stay.</div>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-icon tint-teal">🚪</div>
+    <div><div class="stat-value">{{ student.room.room_number if student.room else '—' }}</div><div class="stat-label">Room</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon tint-coral">⚠️</div>
+    <div><div class="stat-value">{{ open_complaints }}</div><div class="stat-label">Open complaints</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon tint-amber">💳</div>
+    <div><div class="stat-value">₹{{ '{:,.0f}'.format(pending_amount) }}</div><div class="stat-label">Fees pending</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon tint-ink">📣</div>
+    <div><div class="stat-value">{{ notices|length }}</div><div class="stat-label">Notices</div></div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card card-pad">
+    <h3>Recent complaints</h3>
+    {% if not complaints %}
+      <div class="empty"><div class="empty-title">No complaints yet</div>Raise one from the Complaints tab if something needs attention.</div>
+    {% else %}
+      {% for c in complaints %}
+        <div class="list-row" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">{{ c.title }}</div>
+            <div class="muted">{{ c.category }}</div>
+          </div>
+          <span class="badge badge-{{ c.status }}">{{ c.status.replace('_',' ') }}</span>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="card card-pad">
+    <h3>Latest notices</h3>
+    {% if not notices %}
+      <div class="empty"><div class="empty-title">No notices</div>Announcements from the hostel office will appear here.</div>
+    {% else %}
+      {% for n in notices %}
+        <div class="list-row">
+          <div style="font-weight:600; font-size:0.9rem;">{{ n.title }}</div>
+          <p class="muted" style="margin-top:3px;">{{ n.content[:100] }}{% if n.content|length > 100 %}…{% endif %}</p>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

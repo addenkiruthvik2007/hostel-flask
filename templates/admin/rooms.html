@@ -1,0 +1,59 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'admin' %}
+{% set active = 'rooms' %}
+{% block title %}Rooms — Warden Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Rooms</h1><div class="sub">{{ rooms|length }} rooms across the hostel</div></div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    {% if not rooms %}
+      <div class="empty"><div class="empty-title">No rooms added</div>Add your first room to start allocating students.</div>
+    {% else %}
+      <table>
+        <thead><tr><th>Room</th><th>Block / Floor</th><th>Type</th><th>Occupancy</th><th>Rent</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for r in rooms %}
+            <tr>
+              <td class="mono" style="font-weight:600;">{{ r.room_number }}</td>
+              <td>{{ r.block }} · Floor {{ r.floor }}</td>
+              <td style="text-transform:capitalize;">{{ r.room_type }}</td>
+              <td>{{ r.occupied_count }} / {{ r.capacity }}</td>
+              <td>₹{{ '{:,.0f}'.format(r.monthly_rent) }}</td>
+              <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+
+  <div class="card card-pad" style="align-self:start;">
+    <h3>Add a room</h3>
+    <form method="post">
+      <div class="field"><label>Room number</label><input type="text" name="room_number" required placeholder="e.g. A-204"></div>
+      <div class="field-row">
+        <div class="field"><label>Block</label><input type="text" name="block" required placeholder="e.g. A"></div>
+        <div class="field"><label>Floor</label><input type="number" name="floor" value="1" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Type</label>
+          <select name="room_type">
+            <option value="single">Single</option>
+            <option value="double" selected>Double</option>
+            <option value="triple">Triple</option>
+            <option value="dormitory">Dormitory</option>
+          </select>
+        </div>
+        <div class="field"><label>Capacity</label><input type="number" name="capacity" value="2" required></div>
+      </div>
+      <div class="field"><label>Monthly rent (₹)</label><input type="number" name="monthly_rent" step="0.01"></div>
+      <div class="field"><label>Amenities (comma-separated)</label><input type="text" name="amenities" placeholder="AC, WiFi, Attached bathroom"></div>
+      <button type="submit" class="btn btn-primary btn-block">Add room</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

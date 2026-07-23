@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="{{ url_for('public.home') }}" class="brand">HostelOS</a>
+    <nav class="topnav">
+      <a href="{{ url_for('public.enquiry') }}">Enquiry</a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('admin.overview') if current_user.is_admin else url_for('student.overview') }}">Dashboard</a>
+        <a href="{{ url_for('public.logout') }}">Log out</a>
+      {% else %}
+        <a href="{{ url_for('public.login') }}">Log in</a>
+        <a href="{{ url_for('public.register') }}" class="btn btn-primary btn-sm">Get started</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="page">
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}

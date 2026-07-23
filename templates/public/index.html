@@ -1,0 +1,65 @@
+{% extends "partials/layout_public.html" %}
+{% block title %}HostelOS — Hostel Management{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">Room, complaint &amp; fee management — one system</span>
+    <h1>Every block, every room,<br>accounted for.</h1>
+    <p class="lead">HostelOS gives students a place to track their room and raise complaints, and gives wardens a real-time view of occupancy, dues, and open issues across the whole hostel.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('public.register') }}" class="btn btn-dark">Create a student account</a>
+      <a href="{{ url_for('public.enquiry') }}" class="btn btn-outline">Send an enquiry</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="mosaic">
+      {% for c in ['teal','teal','amber','teal','coral','teal','amber','teal'] * 6 %}
+        <div class="cell" style="background: var(--{{ c }});"></div>
+      {% endfor %}
+    </div>
+    <div class="mosaic-legend">
+      <span><span class="dot" style="background:var(--teal)"></span>Available</span>
+      <span><span class="dot" style="background:var(--amber)"></span>Nearly full</span>
+      <span><span class="dot" style="background:var(--coral)"></span>Full</span>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Everything the hostel office needs</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🚪</div>
+      <h4>Room allocation</h4>
+      <p>Live occupancy across every block and floor, updated the moment a student moves in or out.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚠️</div>
+      <h4>Complaints</h4>
+      <p>Students raise issues by category and priority; wardens track each one to resolution.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💳</div>
+      <h4>Fee tracking</h4>
+      <p>Semester-wise dues, payment status, and receipts in one place.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📣</div>
+      <h4>Notices</h4>
+      <p>Announcements reach the right audience — everyone, students only, or staff.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📥</div>
+      <h4>Admissions enquiries</h4>
+      <p>Prospective residents reach out through a public form, no account required.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h4>Role-based access</h4>
+      <p>Students see their own records. Wardens see and manage everything.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">HostelOS — student &amp; warden portal</footer>
+{% endblock %}

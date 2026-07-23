@@ -1,0 +1,53 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'admin' %}
+{% set active = 'verifications' %}
+{% block title %}Verifications — Warden Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Verifications</h1><div class="sub">New students awaiting a check before their room is confirmed.</div></div>
+</div>
+
+{% if not students %}
+  <div class="card"><div class="empty"><div class="empty-title">Nothing to review</div>New room requests will show up here.</div></div>
+{% else %}
+  {% for s in students %}
+    <div class="card card-pad" style="margin-bottom:14px;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:240px;">
+          <div style="font-weight:700; font-size:1.05rem; margin-bottom:2px;">{{ s.user.full_name }}</div>
+          <div class="muted" style="margin-bottom:12px;">{{ s.user.email }} · {{ s.user.phone }}</div>
+
+          <table style="max-width:420px;">
+            <tr><td class="muted">Roll number</td><td class="mono" style="text-align:right;">{{ s.roll_number }}</td></tr>
+            <tr><td class="muted">Course / Year</td><td style="text-align:right;">{{ s.course }} · Y{{ s.year_of_study }}</td></tr>
+            <tr><td class="muted">Guardian</td><td style="text-align:right;">{{ s.guardian_name or '—' }}{% if s.guardian_phone %} ({{ s.guardian_phone }}){% endif %}</td></tr>
+            <tr><td class="muted">Address</td><td style="text-align:right;">{{ s.address or '—' }}</td></tr>
+            <tr><td class="muted">Blood group</td><td style="text-align:right;">{{ s.blood_group or '—' }}</td></tr>
+          </table>
+        </div>
+
+        <div style="min-width:220px; background:var(--paper); border-radius:12px; padding:16px;">
+          <div class="muted" style="margin-bottom:6px;">Requested room</div>
+          {% if s.requested_room %}
+            <div class="mono" style="font-size:1.3rem; font-weight:800; margin-bottom:4px;">{{ s.requested_room.room_number }}</div>
+            <div class="muted">Block {{ s.requested_room.block }} · Floor {{ s.requested_room.floor }} · {{ s.requested_room.room_type|capitalize }}</div>
+            <div class="muted">{{ s.requested_room.occupied_count }} / {{ s.requested_room.capacity }} occupied</div>
+            <div class="muted">₹{{ '{:,.0f}'.format(s.requested_room.monthly_rent) }} / month</div>
+          {% else %}
+            <div class="muted">No room requested</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <form method="post" action="{{ url_for('admin.approve_verification', student_id=s.id) }}">
+          <button type="submit" class="btn btn-primary btn-sm">Approve &amp; confirm room</button>
+        </form>
+        <form method="post" action="{{ url_for('admin.reject_verification', student_id=s.id) }}" onsubmit="return confirm('Reject this room request?');">
+          <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

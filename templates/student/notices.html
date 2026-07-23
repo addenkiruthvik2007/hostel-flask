@@ -1,0 +1,26 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'student' %}
+{% set active = 'notices' %}
+{% block title %}Notices — HostelOS{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Notices</h1><div class="sub">Announcements from the hostel office.</div></div>
+</div>
+
+<div class="card">
+  {% if not notices %}
+    <div class="empty"><div class="empty-title">No notices yet</div></div>
+  {% else %}
+    {% for n in notices %}
+      <div class="list-row">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          {% if n.is_pinned %}<span>📌</span>{% endif %}
+          <div style="font-weight:600;">{{ n.title }}</div>
+        </div>
+        <p style="font-size:0.875rem; color:var(--slate); margin-bottom:6px;">{{ n.content }}</p>
+        <div class="muted">{{ n.created_at.strftime('%d %b %Y') }}</div>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

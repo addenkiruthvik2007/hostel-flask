@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="dash">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand">HostelOS</div>
+      <div class="sidebar-sub">{{ 'Warden Console' if area == 'admin' else 'Student Portal' }}</div>
+    </div>
+    <nav class="sidenav">
+      {% if area == 'student' %}
+        <a href="{{ url_for('student.overview') }}" class="{{ 'active' if active=='overview' }}">Overview</a>
+        <a href="{{ url_for('student.profile') }}" class="{{ 'active' if active=='profile' }}">My Profile</a>
+        <a href="{{ url_for('student.room') }}" class="{{ 'active' if active=='room' }}">My Room</a>
+        <a href="{{ url_for('student.complaints') }}" class="{{ 'active' if active=='complaints' }}">Complaints</a>
+        <a href="{{ url_for('student.fees') }}" class="{{ 'active' if active=='fees' }}">Fees</a>
+        <a href="{{ url_for('student.notices') }}" class="{{ 'active' if active=='notices' }}">Notices</a>
+      {% else %}
+        <a href="{{ url_for('admin.overview') }}" class="{{ 'active' if active=='overview' }}">Overview</a>
+        <a href="{{ url_for('admin.verifications') }}" class="{{ 'active' if active=='verifications' }}">Verifications</a>
+        <a href="{{ url_for('admin.students') }}" class="{{ 'active' if active=='students' }}">Students</a>
+        <a href="{{ url_for('admin.rooms') }}" class="{{ 'active' if active=='rooms' }}">Rooms</a>
+        <a href="{{ url_for('admin.complaints') }}" class="{{ 'active' if active=='complaints' }}">Complaints</a>
+        <a href="{{ url_for('admin.enquiries') }}" class="{{ 'active' if active=='enquiries' }}">Enquiries</a>
+        <a href="{{ url_for('admin.fees') }}" class="{{ 'active' if active=='fees' }}">Fees</a>
+        <a href="{{ url_for('admin.notices') }}" class="{{ 'active' if active=='notices' }}">Notices</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">{{ current_user.full_name }}</div>
+      <a href="{{ url_for('public.logout') }}" class="btn btn-outline btn-sm btn-block">Sign out</a>
+    </div>
+  </aside>
+  <main class="dash-content">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

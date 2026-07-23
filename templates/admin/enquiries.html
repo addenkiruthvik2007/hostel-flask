@@ -1,0 +1,46 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'admin' %}
+{% set active = 'enquiries' %}
+{% block title %}Enquiries — Warden Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Enquiries</h1><div class="sub">Messages from prospective residents via the public form.</div></div>
+  <form method="get" class="inline-form">
+    <select name="status" class="filter-select" onchange="this.form.submit()">
+      <option value="all" {{ 'selected' if status_filter == 'all' }}>All statuses</option>
+      {% for s in ['new','contacted','closed'] %}
+        <option value="{{ s }}" {{ 'selected' if status_filter == s }}>{{ s|capitalize }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+{% if not enquiries %}
+  <div class="card"><div class="empty"><div class="empty-title">No enquiries here</div></div></div>
+{% else %}
+  {% for e in enquiries %}
+    <div class="card card-pad" style="margin-bottom:14px;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:600;">{{ e.name }}</div>
+          <div class="muted">{{ e.email }} · {{ e.phone }}{% if e.course_interested %} · {{ e.course_interested }}{% endif %}</div>
+        </div>
+        <span class="badge badge-{{ e.status }}">{{ e.status }}</span>
+      </div>
+      <p style="font-size:0.875rem; color:var(--slate); margin-bottom:12px;">{{ e.message }}</p>
+      <form method="post" action="{{ url_for('admin.enquiries', status=status_filter) }}">
+        <input type="hidden" name="enquiry_id" value="{{ e.id }}">
+        <div class="field"><textarea name="admin_response" rows="2" placeholder="Write a response…">{{ e.admin_response or '' }}</textarea></div>
+        <div class="inline-form">
+          <select name="status" class="filter-select">
+            {% for s in ['new','contacted','closed'] %}
+              <option value="{{ s }}" {{ 'selected' if e.status == s }}>{{ s|capitalize }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">Save</button>
+        </div>
+      </form>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

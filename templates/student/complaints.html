@@ -1,0 +1,66 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'student' %}
+{% set active = 'complaints' %}
+{% block title %}Complaints — HostelOS{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Complaints</h1><div class="sub">Raise an issue about your room or hostel facilities.</div></div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      {% if not complaints %}
+        <div class="empty"><div class="empty-title">No complaints raised</div>Use the form to report an issue.</div>
+      {% else %}
+        {% for c in complaints %}
+          <div class="list-row">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:6px;">
+              <div style="font-weight:600;">{{ c.title }}</div>
+              <span class="badge badge-{{ c.status }}">{{ c.status.replace('_',' ') }}</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">
+              <span style="text-transform:capitalize;">{{ c.category }}</span> ·
+              <span class="badge badge-{{ c.priority }}">{{ c.priority }}</span> ·
+              {{ c.created_at.strftime('%d %b %Y') }}
+            </div>
+            <p style="font-size:0.875rem; color:var(--slate);">{{ c.description }}</p>
+            {% if c.admin_response %}
+              <div class="response-box">
+                <div class="response-label">Warden's response</div>
+                {{ c.admin_response }}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card card-pad" style="align-self:start;">
+    <h3>Raise a complaint</h3>
+    <form method="post">
+      <div class="field">
+        <label>Category</label>
+        <select name="category">
+          {% for c in ['electrical','plumbing','furniture','cleanliness','internet','food','security','other'] %}
+            <option value="{{ c }}">{{ c|capitalize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Title</label><input type="text" name="title" required placeholder="Short summary"></div>
+      <div class="field"><label>Description</label><textarea name="description" rows="4" required placeholder="What's the issue?"></textarea></div>
+      <div class="field">
+        <label>Priority</label>
+        <select name="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+          <option value="urgent">Urgent</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Submit complaint</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

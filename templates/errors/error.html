@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — HostelOS{% endblock %}
+{% block body %}
+<div class="auth-wrap">
+  <div style="text-align:center;">
+    <div style="font-size:4rem; font-weight:800; color:var(--ink);">{{ code }}</div>
+    <p style="color:var(--slate); margin:12px 0 24px;">{{ message }}</p>
+    <a href="{{ url_for('public.home') }}" class="btn btn-primary">Back to home</a>
+  </div>
+</div>
+{% endblock %}

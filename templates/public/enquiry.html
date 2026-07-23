@@ -1,0 +1,33 @@
+{% extends "partials/layout_public.html" %}
+{% block title %}Enquiry — HostelOS{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Hostel enquiry</h1>
+    <p class="sub">Ask about room availability, fees, or anything else — no account needed.</p>
+    <form method="post">
+      <div class="field">
+        <label>Full name</label>
+        <input type="text" name="name" required>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="field">
+        <label>Phone</label>
+        <input type="tel" name="phone" required>
+      </div>
+      <div class="field">
+        <label>Course interested in (optional)</label>
+        <input type="text" name="course_interested" placeholder="e.g. B.Tech CSE">
+      </div>
+      <div class="field">
+        <label>Message</label>
+        <textarea name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Send enquiry</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

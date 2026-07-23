@@ -1,0 +1,55 @@
+{% extends "partials/layout_dashboard.html" %}
+{% set area = 'admin' %}
+{% set active = 'notices' %}
+{% block title %}Notices — Warden Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Notices</h1><div class="sub">Post announcements to students, staff, or everyone.</div></div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    {% if not notices %}
+      <div class="empty"><div class="empty-title">No notices posted</div></div>
+    {% else %}
+      {% for n in notices %}
+        <div class="list-row" style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              {% if n.is_pinned %}<span>📌</span>{% endif %}
+              <div style="font-weight:600;">{{ n.title }}</div>
+              <span style="font-size:0.7rem; padding:2px 8px; border-radius:999px; background:var(--paper-2); text-transform:capitalize;">{{ n.audience }}</span>
+            </div>
+            <p style="font-size:0.875rem; color:var(--slate); margin:5px 0;">{{ n.content }}</p>
+            <div class="muted">{{ n.created_at.strftime('%d %b %Y') }}</div>
+          </div>
+          <form method="post" action="{{ url_for('admin.delete_notice', notice_id=n.id) }}" onsubmit="return confirm('Remove this notice?');">
+            <button type="submit" class="btn btn-outline btn-sm">Delete</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="card card-pad" style="align-self:start;">
+    <h3>Post a notice</h3>
+    <form method="post">
+      <div class="field"><label>Title</label><input type="text" name="title" required></div>
+      <div class="field"><label>Content</label><textarea name="content" rows="4" required></textarea></div>
+      <div class="field">
+        <label>Audience</label>
+        <select name="audience">
+          <option value="all">Everyone</option>
+          <option value="students">Students only</option>
+          <option value="admins">Staff only</option>
+        </select>
+      </div>
+      <div class="checkbox-field">
+        <input type="checkbox" name="is_pinned" id="is_pinned">
+        <label for="is_pinned" style="margin:0;">Pin to top</label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Post notice</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
